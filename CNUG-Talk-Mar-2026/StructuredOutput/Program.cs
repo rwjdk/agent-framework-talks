@@ -1,4 +1,7 @@
-﻿using Azure.AI.OpenAI;
+﻿#pragma warning disable OPENAI001
+using OpenAI.Responses;
+using Microsoft.Extensions.AI;
+using Azure.AI.OpenAI;
 using ConsoleUtilities;
 using Microsoft.Agents.AI;
 using OpenAI.Chat;
@@ -14,7 +17,7 @@ Console.OutputEncoding = Encoding.UTF8;
 (string endpoint, string apiKey) = SecretsManager.GetAzureOpenAIApiKeyBasedCredentials();
 AzureOpenAIClient client = new AzureOpenAIClient(new Uri(endpoint), new ApiKeyCredential(apiKey));
 
-ChatClientAgent agent = client.GetChatClient("gpt-4.1-mini").AsAIAgent(instructions: "You are a Movie Expert");
+ChatClientAgent agent = client.GetResponsesClient().AsIChatClient("gpt-6-luna").AsAIAgent(instructions: "You are a Movie Expert");
 
 string question = "List the top 5 best movies according to IMDB";
 AgentResponse unstructuredResponse = await agent.RunAsync(question); //Without structure
@@ -36,7 +39,7 @@ foreach (Movie movie in movies)
 Console.WriteLine();
 Utils.Gray("response.Text = Raw JSON");
 Console.WriteLine(structuredResponse.Text);
-    
+
 class Movie
 {
     public required string Title { get; set; }

@@ -1,4 +1,6 @@
-﻿using Azure.AI.OpenAI;
+﻿#pragma warning disable OPENAI001
+using OpenAI.Responses;
+using Azure.AI.OpenAI;
 using ConsoleUtilities;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
@@ -35,7 +37,7 @@ AIToolsFactory toolsFactory = new AIToolsFactory();
 #endregion
 
 ChatClientAgent agent = client
-    .GetChatClient("gpt-4.1-mini")
+    .GetResponsesClient().AsIChatClient("gpt-6-luna")
     .AsAIAgent(
         instructions: "When asking for issues and releases on github it is for repo 'microsoft/agent-framework'",
         tools: //List of Tools the agent should be available to use

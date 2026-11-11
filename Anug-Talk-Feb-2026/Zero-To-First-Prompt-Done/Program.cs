@@ -1,4 +1,7 @@
-﻿using System.ClientModel;
+﻿#pragma warning disable OPENAI001
+using OpenAI.Responses;
+using Microsoft.Extensions.AI;
+using System.ClientModel;
 using Azure.AI.OpenAI;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.Configuration;
@@ -8,11 +11,11 @@ Console.Clear();
 IConfigurationRoot config = new ConfigurationBuilder().AddUserSecrets<Program>().Build();
 string endpoint = config["Endpoint"]!;
 string apiKey = config["ApiKey"]!;
-string model = "gpt-4.1-mini";
+string model = "gpt-6-luna";
 
 AzureOpenAIClient client = new AzureOpenAIClient(new Uri(endpoint), new ApiKeyCredential(apiKey));
 
-ChatClientAgent agent = client.GetChatClient(model).AsAIAgent();
+ChatClientAgent agent = client.GetResponsesClient().AsIChatClient(model).AsAIAgent();
 
 //Normal Call
 string question1 = "What is the capital of France?";

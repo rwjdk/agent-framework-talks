@@ -1,4 +1,6 @@
-﻿using Azure.AI.OpenAI;
+﻿#pragma warning disable OPENAI001
+using OpenAI.Responses;
+using Azure.AI.OpenAI;
 using ConsoleUtilities;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
@@ -43,7 +45,7 @@ AITool changeColorTool = AIFunctionFactory.Create(ChangeConsoleColor, "change_co
 
 
 AIAgent agent = client
-    .GetChatClient("gpt-4.1-mini")
+    .GetResponsesClient().AsIChatClient("gpt-6-luna")
     .AsAIAgent(
         tools: //List of Tools the agent should be available to use
         [
@@ -53,11 +55,11 @@ AIAgent agent = client
             ..mcpTools
         ]
     ).AsBuilder().Use(ToolCallingMiddleware).Build()
-    
-    
-    
-    
-    
+
+
+
+
+
     //.AsBuilder().Use(ToolCallingMiddleware).Build()
     ;
 
@@ -83,9 +85,9 @@ while (true)
 }
 
 static async ValueTask<object?> ToolCallingMiddleware(
-    AIAgent agent, 
+    AIAgent agent,
     FunctionInvocationContext context,
-    Func<FunctionInvocationContext, CancellationToken, ValueTask<object?>> next, 
+    Func<FunctionInvocationContext, CancellationToken, ValueTask<object?>> next,
     CancellationToken cancellationToken)
 {
     StringBuilder toolDetails = new();
@@ -95,7 +97,7 @@ static async ValueTask<object?> ToolCallingMiddleware(
         toolDetails.Append($" (Args: {string.Join(",", context.Arguments.Select(x => $"[{x.Key} = {x.Value}]"))}");
     }
     Utils.Yellow(toolDetails.ToString());
-    
+
     //Tip: You can on the fly manipulate and cancel tool calls here
 
     return await next.Invoke(context, cancellationToken);

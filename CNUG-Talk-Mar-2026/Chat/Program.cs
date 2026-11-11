@@ -1,4 +1,7 @@
-﻿using System.ClientModel;
+﻿#pragma warning disable OPENAI001
+using OpenAI.Responses;
+using Microsoft.Extensions.AI;
+using System.ClientModel;
 using System.Text;
 using Azure.AI.OpenAI;
 using ConsoleUtilities;
@@ -14,7 +17,7 @@ Console.OutputEncoding = Encoding.UTF8;
 AzureOpenAIClient client = new AzureOpenAIClient(new Uri(endpoint), new ApiKeyCredential(apiKey));
 
 ChatClientAgent agent = client
-    .GetChatClient("gpt-5-mini")
+    .GetResponsesClient().AsIChatClient("gpt-6-luna")
     .AsAIAgent(
         instructions: "You are a nice AI"
     );

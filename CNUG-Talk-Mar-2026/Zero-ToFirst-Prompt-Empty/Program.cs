@@ -4,12 +4,12 @@ Console.Clear();
 
 //Step 1: Make an ai.azure.com resource
 //Step 2: Get the Endpoint and API Key (Remove the '/api/projects/<project_name>' of the endpoint)
-//Step 3: Deploy a model (gpt-4.1-mini)
+//Step 3: Deploy a model (gpt-6-luna)
 
 IConfigurationRoot config = new ConfigurationBuilder().AddUserSecrets<Program>().Build();
 string endpoint = config["Endpoint"]!;
 string apiKey = config["ApiKey"]!;
-string model = "gpt-4.1-mini";
+string model = "gpt-6-luna";
 
 //Step 4: Add two NuGet packages (Azure.AI.OpenAI + Microsoft.Agents.AI.OpenAI) [Note that all AI Packages are pre-release]
 
